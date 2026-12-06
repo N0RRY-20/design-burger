@@ -31,6 +31,7 @@ const V2_CSS = `
 }
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -89,25 +90,37 @@ body {
   width: min(1140px, calc(100% - 48px));
   margin-inline: auto;
 }
+.v2-hero__grid > *,
+.v2-trio__grid > *,
+.v2-story__grid > *,
+.v2-menu-grid > * {
+  min-width: 0;
+}
 
 /* Header & Hanging Gold Crest */
 .v2-header {
   position: relative;
   z-index: 40;
   height: 82px;
-  display: flex;
-  align-items: center;
+  display: block;
 }
 .v2-header__bar {
   width: min(1140px, calc(100% - 48px));
+  height: 82px;
   margin-inline: auto;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 16px;
 }
-.v2-brand {
+.v2-header__left {
   justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.v2-brand {
   color: var(--v2-ink);
   text-decoration: none;
   font-family: "Cinzel", Georgia, serif;
@@ -120,9 +133,9 @@ body {
 .v2-crest {
   justify-self: center;
   align-self: start;
-  margin-top: -16px;
+  margin-top: 0;
   width: 98px;
-  padding: 14px 10px 12px;
+  padding: 12px 10px 11px;
   background: linear-gradient(180deg, #ebd082 0%, #c69f48 100%);
   color: #071910;
   border-radius: 0 0 6px 6px;
@@ -233,7 +246,8 @@ body {
   inset: 0;
   z-index: 80;
   background: rgba(4, 14, 9, 0.97);
-  padding: 24px;
+  padding: 72px 24px 32px;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -257,7 +271,7 @@ body {
   color: var(--v2-ink);
   text-decoration: none;
   font-family: "Cinzel", Georgia, serif;
-  font-size: 24px;
+  font-size: clamp(19px, 5.5vw, 24px);
   padding: 12px 0;
   border-bottom: 1px solid var(--v2-gold-hair);
 }
@@ -498,6 +512,10 @@ body {
   color: var(--v2-body);
 }
 .v2-card--photo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   margin: 0;
   padding: 0;
   overflow: hidden;
@@ -513,6 +531,8 @@ body {
   pointer-events: none;
 }
 .v2-card--photo img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -684,6 +704,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
 }
 .v2-step-btn {
   width: 32px;
@@ -723,6 +744,10 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+}
+.v2-addon-card > div:first-child {
+  min-width: 0;
+  flex: 1;
 }
 .v2-addon-card span {
   display: block;
@@ -795,7 +820,8 @@ body {
 }
 .v2-order-card__head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 12px;
@@ -813,6 +839,8 @@ body {
   font-weight: 600;
   color: var(--v2-gold-bright);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .v2-order-items-preview {
   margin: 12px 0 18px;
@@ -906,7 +934,7 @@ body {
 }
 .v2-footer__top {
   display: grid;
-  grid-template-columns: 1.45fr repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.45fr) repeat(4, minmax(0, 1fr));
   gap: 32px;
   padding-bottom: 44px;
 }
@@ -1010,7 +1038,7 @@ body {
 
 @media (max-width: 960px) {
   .v2-hero__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     min-height: 0;
     padding-bottom: 36px;
   }
@@ -1021,16 +1049,17 @@ body {
     max-width: 480px;
   }
   .v2-trio__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     max-width: 480px;
   }
   .v2-card--photo {
+    min-height: 0;
+    height: auto;
     aspect-ratio: 16 / 10;
-    min-height: 220px;
   }
   .v2-story__grid,
   .v2-menu-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 36px;
   }
   .v2-footer__top {
@@ -1043,7 +1072,7 @@ body {
 
 @media (max-width: 820px) {
   .v2-header__bar {
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   }
   .v2-nav {
     display: none;
@@ -1061,12 +1090,40 @@ body {
   .v2-header__bar {
     width: calc(100% - 32px);
   }
+  .v2-header,
+  .v2-header__bar {
+    height: 74px;
+  }
+  .v2-header__bar {
+    gap: 8px;
+  }
+  .v2-brand {
+    display: none;
+  }
   .v2-crest {
-    width: 82px;
-    padding: 12px 8px 10px;
+    width: 84px;
+    padding: 10px 8px 9px;
   }
   .v2-hero {
+    margin-top: -74px;
     padding-top: 112px;
+  }
+  .v2-eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+  }
+  .v2-hero h1 {
+    font-size: clamp(28px, 8.2vw, 38px);
+  }
+  .v2-hero__plate img {
+    object-position: 34% 66%;
+  }
+  .v2-card {
+    min-height: 0;
+    padding: 28px 20px 26px;
+  }
+  .v2-card--photo {
+    padding: 0;
   }
   .v2-menu-row {
     grid-template-columns: 60px minmax(0, 1fr);
@@ -1080,9 +1137,25 @@ body {
     grid-column: 1 / -1;
     justify-content: flex-end;
   }
+  .v2-step-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .v2-dish-orb {
+    width: clamp(200px, 60vw, 260px);
+  }
+  .v2-order-card {
+    padding: 20px 16px;
+  }
+  .v2-order-card__head h3 {
+    font-size: 16px;
+  }
+  .v2-field input {
+    font-size: 16px;
+  }
   .v2-addons,
   .v2-form {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .v2-trio,
   .v2-story,
@@ -1090,7 +1163,12 @@ body {
     padding: 58px 0;
   }
   .v2-footer__top {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 20px;
+  }
+  .v2-hours-box {
+    width: 100%;
+    max-width: 300px;
   }
 }
 `
@@ -1296,6 +1374,24 @@ export default function BaraSmashV2() {
     setOpenStatus(getJakartaOpenStatus())
   }, [])
 
+  useEffect(() => {
+    if (!menuOpen) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [menuOpen])
+
   const selectedEntries = useMemo(
     () =>
       ALL_PRODUCTS.filter((p) => (cart[p.id] ?? 0) > 0).map((p) => ({
@@ -1371,9 +1467,20 @@ export default function BaraSmashV2() {
 
       <header className="v2-header">
         <div className="v2-header__bar">
-          <a className="v2-brand" href="#atas">
-            Bara Smash
-          </a>
+          <div className="v2-header__left">
+            <button
+              type="button"
+              className="v2-mobile-toggle"
+              aria-label="Buka menu navigasi"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen(true)}
+            >
+              <Menu size={20} aria-hidden="true" />
+            </button>
+            <a className="v2-brand" href="#atas">
+              Bara Smash
+            </a>
+          </div>
 
           <a className="v2-crest" href="#atas" aria-label="Bara Smash beranda">
             <CrestEmblem />
@@ -1396,15 +1503,6 @@ export default function BaraSmashV2() {
               <ShoppingBag size={17} aria-hidden="true" />
               {totalQty > 0 && <span className="v2-bag-badge">{totalQty}</span>}
             </a>
-            <button
-              type="button"
-              className="v2-mobile-toggle"
-              aria-label="Buka menu navigasi"
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen(true)}
-            >
-              <Menu size={20} aria-hidden="true" />
-            </button>
           </div>
         </div>
       </header>
